@@ -1,6 +1,24 @@
 @inherits LayoutComponentBase
 
-<div class="content">
-    @Body
+<div class="page">
+    <div class="top-bar">
+        <a class="logo" href="">
+            <img src="img/logo.svg" />
+        </a>
+
+        <NavLink href="" class="nav-tab" Match="NavLinkMatch.All">
+            <img src="img/pizza-slice.svg" />
+            <div>Get Pizza</div>
+        </NavLink>
+    </div>
+
+    <div class="content">
+        @Body
+    </div>
+
+    <footer class="app-footer">
+        <p>Blazing Pizza &copy; 2026</p>
+        <p>Student: Tro Opong Ebenezer Jules Samuel | Country: Côte d'Ivoire</p>
+    </footer>
 </div>
 

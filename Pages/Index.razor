@@ -1,4 +1,39 @@
 @page "/"
 
-<h1>Blazing Pizzas</h1>
-		
+<div class="main">
+    <h1>Blazing Pizzas</h1>
+    <ul class="pizza-cards">
+        @if (specials != null)
+        {
+            @foreach (var special in specials)
+            {
+                <li style="background-image: url('@special.ImageUrl')">
+                    <div class="pizza-info">
+                        <span class="title">@special.Name</span>
+                        @special.Description
+                        <span class="price">@special.BasePrice.ToString("C", CultureInfo.GetCultureInfo("fr-CI"))</span>
+                    </div>
+                </li>
+            }
+        }
+    </ul>
+</div>
+
+@code {
+    List<PizzaSpecial> specials = new();
+
+    protected override void OnInitialized()
+    {
+        specials.AddRange(new List<PizzaSpecial>
+        {
+            new PizzaSpecial { Name = "Basic Cheese Pizza", BasePrice = 5990m, Description = "It's cheesy and delicious. Why wouldn't you want one?", ImageUrl="img/pizzas/cheese.jpg" },
+            new PizzaSpecial { Name = "The Baconator", BasePrice = 7150m, Description = "It has EVERY kind of bacon", ImageUrl="img/pizzas/bacon.jpg" },
+            new PizzaSpecial { Name = "Brit Classic", BasePrice = 6300m, Description = "Typical British pizza with sausage and mushrooms", ImageUrl="img/pizzas/brit.jpg" },
+            new PizzaSpecial { Name = "Margherita", BasePrice = 5400m, Description = "Traditional Italian with fresh basil and mozzarella", ImageUrl="img/pizzas/margherita.jpg" },
+            new PizzaSpecial { Name = "Meat Lovers", BasePrice = 7800m, Description = "Pepperoni, ham, and sausage for the ultimate carnivore", ImageUrl="img/pizzas/meaty.jpg" },
+            new PizzaSpecial { Name = "Mushroom Extravaganza", BasePrice = 6550m, Description = "Fresh mushrooms of all kinds on a creamy sauce", ImageUrl="img/pizzas/mushroom.jpg" },
+            new PizzaSpecial { Name = "Pepperoni Feast", BasePrice = 6900m, Description = "Double the pepperoni, double the flavor", ImageUrl="img/pizzas/pepperoni.jpg" },
+            new PizzaSpecial { Name = "Veggie Delight", BasePrice = 5700m, Description = "Fresh salad and vegetables on a thin crust", ImageUrl="img/pizzas/salad.jpg" }
+        });
+    }
+}
